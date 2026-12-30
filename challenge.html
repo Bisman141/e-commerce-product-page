@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" sizes="32x32" href="./images/favicon-32x32.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Kumbh+Sans:wght@400;700&display=swap" rel="stylesheet">
+  <title>Frontend Mentor | E-commerce product page</title>
+
+  <style>
+    :root {
+      --orange: hsl(26, 100%, 55%);
+      --orange-light: hsl(26, 100%, 70%);
+      --orange-pale: hsl(25, 100%, 94%);
+      --blue-900: hsl(220, 13%, 13%);
+      --blue-500: hsl(219, 9%, 45%);
+      --blue-300: hsl(220, 14%, 75%);
+      --blue-50: hsl(223, 64%, 98%);
+      --white: hsl(0, 0%, 100%);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: "Kumbh Sans", sans-serif; font-size: 1rem; color: var(--blue-500); background: var(--white); }
+    img { display: block; max-width: 100%; }
+    button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+    a { color: inherit; text-decoration: none; }
+    ul { list-style: none; }
+    [hidden] { display: none !important; }
+    :focus-visible { outline: 2px solid var(--orange); outline-offset: 3px; }
+    svg { display: block; fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; }
+
+    /* ---------- Header ---------- */
+    .header {
+      position: relative; max-width: 1110px; margin: 0 auto; padding: 0 1.5rem;
+      height: 4.25rem; display: flex; align-items: center; gap: 1rem;
+    }
+    .menu-btn { color: var(--blue-500); }
+    .logo { color: var(--blue-900); font-size: 1.75rem; font-weight: 700; letter-spacing: -0.06em; }
+    .logo img { width: 8.625rem; }
+    .nav { display: none; }
+    .actions { margin-left: auto; display: flex; align-items: center; gap: 1.25rem; }
+    .cart-btn { position: relative; color: var(--blue-500); padding: 0.25rem; }
+    .cart-btn:hover { color: var(--blue-900); }
+    .badge {
+      position: absolute; top: -0.25rem; right: -0.4rem; background: var(--orange); color: var(--blue-900);
+      font-size: 0.625rem; font-weight: 700; line-height: 1; padding: 0.2rem 0.45rem; border-radius: 1rem;
+    }
+    .avatar {
+      width: 1.5rem; height: 1.5rem; border-radius: 50%; border: 2px solid transparent;
+      background: var(--blue-300); overflow: hidden;
+    }
+    .avatar:hover { border-color: var(--orange); }
+
+    /* ---------- Cart dropdown ---------- */
+    .cart {
+      position: absolute; z-index: 20; top: 4.5rem; left: 0.5rem; right: 0.5rem;
+      background: var(--white); border-radius: 0.625rem; box-shadow: 0 1.25rem 3rem hsla(220, 13%, 13%, 0.2);
+      min-height: 16rem; display: flex; flex-direction: column;
+    }
+    .cart h2 { color: var(--blue-900); font-size: 1rem; padding: 1.5rem; border-bottom: 1px solid hsl(220, 14%, 90%); }
+    .cart-body { flex: 1; display: flex; flex-direction: column; justify-content: center; padding: 1.5rem; gap: 1.5rem; }
+    .cart-empty { text-align: center; font-weight: 700; }
+    .cart-item { display: flex; align-items: center; gap: 1rem; line-height: 1.6; }
+    .cart-item img { width: 3.125rem; height: 3.125rem; border-radius: 0.25rem; background: var(--blue-50); }
+    .cart-item strong { color: var(--blue-900); }
+    .cart-item button { margin-left: auto; color: var(--blue-500); }
+    .cart-item button:hover { color: var(--blue-900); }
+
+    .btn {
+      display: flex; align-items: center; justify-content: center; gap: 1rem; width: 100%; height: 3.5rem;
+      background: var(--orange); color: var(--blue-900); font-weight: 700; border-radius: 0.625rem;
+      transition: background 0.2s;
+    }
+    .btn:hover { background: var(--orange-light); }
+
+    /* ---------- Product ---------- */
+    .gallery { position: relative; }
+    .main-image { display: block; width: 100%; aspect-ratio: 375 / 300; background: var(--blue-50); overflow: hidden; }
+    .main-image img { width: 100%; height: 100%; object-fit: cover; }
+    .thumbs { display: none; }
+
+    .arrow {
+      position: absolute; top: 50%; translate: 0 -50%; width: 2.5rem; height: 2.5rem; border-radius: 50%;
+      background: var(--white); color: var(--blue-900); display: grid; place-items: center;
+    }
+    .arrow:hover { color: var(--orange); }
+    .arrow.prev { left: 1rem; }
+    .arrow.next { right: 1rem; }
+
+    .info { padding: 1.5rem; }
+    .company { text-transform: uppercase; letter-spacing: 0.15em; font-size: 0.75rem; font-weight: 700; }
+    h1 { color: var(--blue-900); font-size: 1.75rem; line-height: 1.15; margin: 0.75rem 0 1rem; }
+    .description { line-height: 1.6; }
+    .pricing { display: flex; align-items: center; flex-wrap: wrap; gap: 1rem; margin: 1.5rem 0; }
+    .price { color: var(--blue-900); font-size: 1.75rem; font-weight: 700; }
+    .discount { background: var(--blue-900); color: var(--white); font-weight: 700; padding: 0.15rem 0.5rem; border-radius: 0.375rem; }
+    .old-price { margin-left: auto; color: var(--blue-500); font-weight: 700; }
+
+    .buy { display: grid; gap: 1rem; }
+    .quantity {
+      display: flex; align-items: center; justify-content: space-between; height: 3.5rem;
+      background: var(--blue-50); border-radius: 0.625rem;
+    }
+    .quantity button { color: var(--orange); height: 100%; padding: 0 1rem; display: grid; place-items: center; }
+    .quantity button:hover { opacity: 0.55; }
+    .quantity output { color: var(--blue-900); font-weight: 700; }
+
+    /* ---------- Mobile menu ---------- */
+    .drawer {
+      margin: 0; border: 0; padding: 1.5rem; width: 16rem; max-width: 80vw;
+      height: 100%; max-height: 100%; background: var(--white);
+    }
+    .drawer::backdrop { background: hsl(0 0% 0% / 0.75); }
+    .drawer button { color: var(--blue-500); margin-bottom: 3rem; }
+    .drawer li { margin-bottom: 1.25rem; }
+    .drawer a { color: var(--blue-900); font-weight: 700; font-size: 1.125rem; }
+    .drawer a:hover { color: var(--orange); }
+
+    /* ---------- Lightbox ---------- */
+    .lightbox {
+      margin: auto; border: 0; background: transparent; overflow: visible;
+      width: min(34rem, 85vw, 68vh); max-width: none; max-height: none;
+    }
+    .lightbox::backdrop { background: hsl(0 0% 0% / 0.75); }
+    .lightbox .main-image { aspect-ratio: 1; border-radius: 1rem; }
+    .lightbox .arrow.prev { left: -1.25rem; }
+    .lightbox .arrow.next { right: -1.25rem; }
+    .close { display: block; margin: 0 0 1rem auto; color: var(--white); }
+    .close:hover { color: var(--orange); }
+    .lightbox .thumbs { display: grid; max-width: 27rem; margin: 2rem auto 0; }
+
+    .thumbs { grid-template-columns: repeat(4, 1fr); gap: clamp(0.75rem, 2.5vw, 2rem); }
+    .thumb { aspect-ratio: 1; border-radius: 0.625rem; overflow: hidden; border: 2px solid transparent; }
+    .thumb img { width: 100%; height: 100%; object-fit: cover; transition: opacity 0.2s; }
+    .thumb:hover img { opacity: 0.6; }
+    .thumb[aria-current="true"] { border-color: var(--orange); background: var(--white); }
+    .thumb[aria-current="true"] img { opacity: 0.3; }
+
+    .attribution { font-size: 0.6875rem; text-align: center; padding: 1rem; }
+    .attribution a { color: hsl(228, 45%, 44%); }
+
+    /* ---------- Desktop ---------- */
+    @media (min-width: 48rem) {
+      .header { height: 7rem; gap: 3.5rem; border-bottom: 1px solid hsl(220, 14%, 90%); padding: 0; margin-inline: max(2.5rem, (100% - 1110px) / 2); }
+      .menu-btn { display: none; }
+      .nav { display: block; align-self: stretch; }
+      .nav ul { display: flex; height: 100%; gap: clamp(0.75rem, 2.4vw, 2rem); }
+      .nav a { display: flex; align-items: center; height: 100%; border-bottom: 4px solid transparent; border-top: 4px solid transparent; font-size: 0.9375rem; }
+      .nav a:hover { color: var(--blue-900); border-bottom-color: var(--orange); }
+      .actions { gap: 2.75rem; }
+      .avatar { width: 3.125rem; height: 3.125rem; }
+      .cart { top: 5.75rem; left: auto; right: -1rem; width: 22.5rem; }
+
+      .product {
+        display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: clamp(2rem, 8vw, 8rem);
+        max-width: 63rem; margin: 0 auto; padding: 4rem 2.5rem;
+      }
+      .product .gallery .arrow { display: none; }
+      .product .gallery .main-image { aspect-ratio: 1; border-radius: 1rem; cursor: pointer; }
+      .product .gallery .main-image:hover img { opacity: 0.85; }
+      .product .gallery .thumbs { display: grid; margin-top: 2rem; }
+      .info { padding: 0; }
+      h1 { font-size: clamp(2rem, 4vw, 2.75rem); margin: 1.25rem 0 2rem; }
+      .pricing { display: grid; grid-template-columns: auto auto; justify-content: start; gap: 0.5rem 1rem; margin: 1.5rem 0 2rem; }
+      .old-price { grid-column: 1; margin: 0; }
+      .buy { grid-template-columns: 10rem 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="header">
+    <button class="menu-btn" id="menuBtn" aria-label="Open menu">
+      <svg width="18" height="16" viewBox="0 0 18 16"><path d="M1 2h16M1 8h16M1 14h16"/></svg>
+    </button>
+
+    <a class="logo" href="#"><img src="./images/logo.svg" alt="sneakers" onerror="this.replaceWith('sneakers')"></a>
+
+    <nav class="nav" aria-label="Main">
+      <ul>
+        <li><a href="#">Collections</a></li>
+        <li><a href="#">Men</a></li>
+        <li><a href="#">Women</a></li>
+        <li><a href="#">About</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </nav>
+
+    <div class="actions">
+      <button class="cart-btn" id="cartBtn" aria-label="Cart, 0 items" aria-expanded="false" aria-controls="cart">
+        <svg width="22" height="20" viewBox="0 0 22 20" style="stroke-width:2"><path d="M1 1h3l3 12h11l3-9H5"/><circle cx="8" cy="18" r="1"/><circle cx="17" cy="18" r="1"/></svg>
+        <span class="badge" id="badge" hidden></span>
+      </button>
+      <a class="avatar" href="#" aria-label="Your profile"><img src="./images/image-avatar.png" alt="" onerror="this.remove()"></a>
+    </div>
+
+    <div class="cart" id="cart" hidden>
+      <h2>Cart</h2>
+      <div class="cart-body" id="cartBody" aria-live="polite"></div>
+    </div>
+  </header>
+
+  <dialog class="drawer" id="drawer" aria-label="Menu">
+    <form method="dialog">
+      <button aria-label="Close menu">
+        <svg width="16" height="16" viewBox="0 0 16 16"><path d="M2 2l12 12M14 2L2 14"/></svg>
+      </button>
+    </form>
+    <ul>
+      <li><a href="#">Collections</a></li>
+      <li><a href="#">Men</a></li>
+      <li><a href="#">Women</a></li>
+      <li><a href="#">About</a></li>
+      <li><a href="#">Contact</a></li>
+    </ul>
+  </dialog>
+
+  <main class="product">
+
+    <section class="gallery" aria-label="Product images">
+      <button class="main-image" id="openLightbox" aria-label="Open image gallery">
+        <img data-main src="./images/image-product-1.jpg" alt="Sneaker, view 1">
+      </button>
+      <button class="arrow prev" data-step="-1" aria-label="Previous image">
+        <svg width="12" height="18" viewBox="0 0 12 18"><path d="M10 2L3 9l7 7"/></svg>
+      </button>
+      <button class="arrow next" data-step="1" aria-label="Next image">
+        <svg width="12" height="18" viewBox="0 0 12 18"><path d="M2 2l7 7-7 7"/></svg>
+      </button>
+      <div class="thumbs"></div>
+    </section>
+
+    <section class="info">
+      <p class="company">Sneaker Company</p>
+      <h1>Fall Limited Edition Sneakers</h1>
+      <p class="description">
+        These low-profile sneakers are your perfect casual wear companion. Featuring a
+        durable rubber outer sole, they’ll withstand everything the weather can offer.
+      </p>
+
+      <div class="pricing">
+        <span class="price">$125.00</span>
+        <span class="discount">50%</span>
+        <del class="old-price">$250.00</del>
+      </div>
+
+      <div class="buy">
+        <div class="quantity">
+          <button id="minus" aria-label="Decrease quantity">
+            <svg width="12" height="12" viewBox="0 0 12 12" style="stroke-width:3"><path d="M2 6h8"/></svg>
+          </button>
+          <output id="qty" aria-label="Quantity">0</output>
+          <button id="plus" aria-label="Increase quantity">
+            <svg width="12" height="12" viewBox="0 0 12 12" style="stroke-width:3"><path d="M2 6h8M6 2v8"/></svg>
+          </button>
+        </div>
+        <button class="btn" id="addBtn">
+          <svg width="22" height="20" viewBox="0 0 22 20" style="stroke-width:2"><path d="M1 1h3l3 12h11l3-9H5"/><circle cx="8" cy="18" r="1"/><circle cx="17" cy="18" r="1"/></svg>
+          Add to cart
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <dialog class="lightbox" id="lightbox" aria-label="Image gallery">
+    <form method="dialog">
+      <button class="close" aria-label="Close gallery">
+        <svg width="20" height="20" viewBox="0 0 16 16"><path d="M2 2l12 12M14 2L2 14"/></svg>
+      </button>
+    </form>
+    <div class="gallery">
+      <div class="main-image"><img data-main src="./images/image-product-1.jpg" alt="Sneaker, view 1"></div>
+      <button class="arrow prev" data-step="-1" aria-label="Previous image">
+        <svg width="12" height="18" viewBox="0 0 12 18"><path d="M10 2L3 9l7 7"/></svg>
+      </button>
+      <button class="arrow next" data-step="1" aria-label="Next image">
+        <svg width="12" height="18" viewBox="0 0 12 18"><path d="M2 2l7 7-7 7"/></svg>
+      </button>
+    </div>
+    <div class="thumbs"></div>
+  </dialog>
+
+  <footer class="attribution">
+    Challenge by <a href="https://www.frontendmentor.io?ref=challenge">Frontend Mentor</a>.
+    Coded by <a href="#">Your Name Here</a>.
+  </footer>
+
+  <script>
+    const $ = (selector) => document.querySelector(selector);
+    const $$ = (selector) => document.querySelectorAll(selector);
+
+    const PRICE = 125;
+    const TOTAL = 4;
+    let current = 0;
+    let quantity = 0;
+    let inCart = 0;
+
+    /* ---------- Gallery ---------- */
+    function showImage(index) {
+      current = (index + TOTAL) % TOTAL;
+      $$('[data-main]').forEach((img) => {
+        img.src = `./images/image-product-${current + 1}.jpg`;
+        img.alt = `Sneaker, view ${current + 1}`;
+      });
+      $$('.thumb').forEach((thumb) => {
+        thumb.setAttribute('aria-current', Number(thumb.dataset.index) === current);
+      });
+    }
+
+    $$('.thumbs').forEach((list) => {
+      for (let i = 0; i < TOTAL; i++) {
+        const button = document.createElement('button');
+        button.className = 'thumb';
+        button.dataset.index = i;
+        button.setAttribute('aria-label', `Show image ${i + 1}`);
+        button.innerHTML = `<img src="./images/image-product-${i + 1}-thumbnail.jpg" alt="">`;
+        button.addEventListener('click', () => showImage(i));
+        list.append(button);
+      }
+    });
+
+    $$('[data-step]').forEach((arrow) => {
+      arrow.addEventListener('click', () => showImage(current + Number(arrow.dataset.step)));
+    });
+
+    const desktop = window.matchMedia('(min-width: 48rem)');
+    const lightbox = $('#lightbox');
+
+    $('#openLightbox').addEventListener('click', () => {
+      if (desktop.matches) lightbox.showModal();
+    });
+
+    lightbox.addEventListener('keydown', (event) => {
+      if (event.key === 'ArrowLeft') showImage(current - 1);
+      if (event.key === 'ArrowRight') showImage(current + 1);
+    });
+
+    /* ---------- Mobile menu ---------- */
+    const drawer = $('#drawer');
+    $('#menuBtn').addEventListener('click', () => drawer.showModal());
+
+    // Click on the dark backdrop closes dialogs
+    [drawer, lightbox].forEach((dialog) => {
+      dialog.addEventListener('click', (event) => {
+        if (event.target === dialog) dialog.close();
+      });
+    });
+
+    desktop.addEventListener('change', () => {
+      drawer.close();
+      lightbox.close();
+    });
+
+    /* ---------- Quantity and cart ---------- */
+    function setQuantity(value) {
+      quantity = Math.max(0, value);
+      $('#qty').textContent = quantity;
+    }
+
+    function renderCart() {
+      $('#badge').textContent = inCart;
+      $('#badge').hidden = inCart === 0;
+      $('#cartBtn').setAttribute('aria-label', `Cart, ${inCart} items`);
+
+      if (inCart === 0) {
+        $('#cartBody').innerHTML = '<p class="cart-empty">Your cart is empty.</p>';
+        return;
+      }
+
+      $('#cartBody').innerHTML = `
+        <div class="cart-item">
+          <img src="./images/image-product-1-thumbnail.jpg" alt="">
+          <p>Fall Limited Edition Sneakers<br>
+            $${PRICE.toFixed(2)} x ${inCart} <strong>$${(PRICE * inCart).toFixed(2)}</strong></p>
+          <button id="removeBtn" aria-label="Remove item">
+            <svg width="14" height="16" viewBox="0 0 14 16" style="stroke-width:1.5"><path d="M1 3h12M5 1h4M3 5v10h8V5M5.5 7v5M8.5 7v5"/></svg>
+          </button>
+        </div>
+        <button class="btn">Checkout</button>`;
+
+      $('#removeBtn').addEventListener('click', (event) => {
+        event.stopPropagation();
+        inCart = 0;
+        renderCart();
+        $('#cartBtn').focus();
+      });
+    }
+
+    function toggleCart(open) {
+      $('#cart').hidden = !open;
+      $('#cartBtn').setAttribute('aria-expanded', open);
+    }
+
+    $('#minus').addEventListener('click', () => setQuantity(quantity - 1));
+    $('#plus').addEventListener('click', () => setQuantity(quantity + 1));
+
+    $('#addBtn').addEventListener('click', () => {
+      if (quantity === 0) return;
+      inCart += quantity;
+      setQuantity(0);
+      renderCart();
+    });
+
+    $('#cartBtn').addEventListener('click', () => toggleCart($('#cart').hidden));
+
+    document.addEventListener('click', (event) => {
+      if (!event.target.closest('#cart, #cartBtn')) toggleCart(false);
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') toggleCart(false);
+    });
+
+    showImage(0);
+    renderCart();
+  </script>
+</body>
+</html>
